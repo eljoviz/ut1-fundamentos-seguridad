@@ -9,28 +9,14 @@ Pyme con servidor web/correo público, servidores internos (ficheros, BD), puest
 
 ## Esquema lógico de defensa en profundidad
 
-```text
-                       [ Internet ]
-                            │
-                 ┌──────────┴──────────┐
-                 │  Router / Firewall  │ ◄── IDS / IPS
-                 │      Frontera       │
-                 └────┬─────┬─────┬────┘
-                      │     │     │
-        ┌─────────────┘     │     └──────────────┐
-        ▼                   ▼                    ▼
-  ┌───────────┐      ┌─────────────┐      ┌─────────────┐
-  │    DMZ    │      │  Red WiFi   │      │    VPN      │
-  │ Web/Mail  │      │  Invitados  │      │ Teletrabajo │
-  └───────────┘      │  (Aislada)  │      └──────┬──────┘
-                     └─────────────┘             │
-                            ┌────────────────────┘
-                            ▼
-                 ┌─────────────────────┐
-                 │  LAN Interna (VLAN) │
-                 │  - Empleados        │
-                 │  - Ficheros / BD    │
-                 └─────────────────────┘
+```mermaid
+flowchart TB
+    INET(["Internet"]) --> FW["Router / Firewall Frontera"]
+    IDS["IDS / IPS"] -.->|"Inspección"| FW
+    FW --> DMZ["DMZ<br/>Servidor Web / Correo"]
+    FW --> GUEST["WiFi Invitados<br/>(Red aislada)"]
+    FW --> VPN["VPN Teletrabajo<br/>(Canal cifrado)"]
+    VPN --> LAN["LAN Interna (VLANs)<br/>Empleados · Ficheros · BD"]
 ```
 
 ## Justificación por capas

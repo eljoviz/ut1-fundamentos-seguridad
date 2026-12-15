@@ -68,4 +68,13 @@ lab
 5 directories, 11 files
 ```
 
-Ver script reproducible en [scripts/P8-backup-incremental-tar.sh](../../scripts/P8-backup-incremental-tar.sh).
+Ver script reproducible en [scripts/P8-backup-incremental-tar.sh](../../scripts/P8-backup-incremental-tar.sh) y transcripción íntegra en [evidencias/P8-tar-capturas.md](../../evidencias/P8-tar-capturas.md).
+
+```mermaid
+flowchart LR
+    D0["datos/<br/>doc1, doc2, doc3"] -->|"Nivel 0<br/>datos.snar"| F["full.tar.gz"]
+    D1["+ doc4<br/>~ doc1"] -->|"Nivel 1<br/>datos.snar"| I1["inc1.tar.gz"]
+    D2["- doc2<br/>~ doc3"] -->|"Nivel 2<br/>datos.snar"| I2["inc2.tar.gz"]
+    F & I1 & I2 -->|"tar --listed-incremental=/dev/null"| R["restore/datos/"]
+    R -->|"diff -r"| OK["Sin diferencias + sha256sum OK"]
+```

@@ -13,6 +13,14 @@
 | **LUKS** | Formato en disco | Cabecera estándar (`LUKS2`) que guarda los parámetros criptográficos, los *keyslots* y la clave maestra cifrada. |
 | **cryptsetup** | Espacio de usuario | Lee la cabecera LUKS, desbloquea la clave maestra y configura `dm-crypt`. |
 
+```mermaid
+flowchart TD
+    A["Disco físico /dev/sdb1<br/>(Cabecera LUKS2 + datos cifrados)"] -->|"cryptsetup open<br/>(Passphrase o Keyfile)"| B["dm-crypt (Kernel)<br/>/dev/mapper/datos_cifrados"]
+    B -->|"pvcreate / vgcreate"| C["LVM2 Volume Group<br/>vg_seguro"]
+    C -->|"lvcreate -L 1G"| D["Logical Volume<br/>/dev/vg_seguro/lv_proyectos"]
+    D -->|"mkfs.ext4 + mount"| E["Sistema de archivos ext4<br/>/srv/proyectos"]
+```
+
 ---
 
 ## 1. Crear el contenedor cifrado y leer la cabecera
@@ -105,10 +113,46 @@ sdb
 sr0
 ```
 
-Verificación de la pila completa:
+Verificación de la pila completa (captura completa documentada en [evidencias/P9-luks-capturas.md](../../evidencias/P9-luks-capturas.md)):
 1. `/dev/sdb1` tiene formato `crypto_LUKS` versión `2` (UUID `dc013e5f-6e15-4f86-9eec-9abdb51111e3`).
 2. El mapeo `datos_cifrados` actúa como `LVM2_member` (`LVM2 001`).
 3. El volumen lógico `vg_seguro-lv_proyectos` tiene sistema de archivos `ext4` montado en `/srv/proyectos` (`905,9M` disponibles).
+
+---
+
+## 6. Operaciones avanzadas: revocación de claves y recuperación de cabecera
+
+- **Consultar slots ocupados y parámetros criptográficos:**
+  ```bash
+  sudo cryptsetup luksDump /dev/sdb1
+  ```
+- **Revocar una passphrase o keyfile comprometido (por número de slot):**
+  ```bash
+  sudo cryptsetup luksKillSlot /dev/sdb1 1
+  ```
+- **Restaurar una cabecera LUKS dañada desde la copia de seguridad:**
+  ```bash
+  sudo cryptsetup luksHeaderRestore /dev/sdb1 --header-backup-file /root/sdb1-cabecera.img
+  ```
+- **Desmontar y cerrar el contenedor de forma segura:**
+  ```bash
+  sudo umount /srv/proyectos
+  sudo vgchange -an vg_seguro
+  sudo cryptsetup close datos_cifrados
+  ```
+
+---
+
+## 7. Cuestiones técnicas clave (C6, C9 y C10)
+
+- **¿Por qué cambiar una passphrase en LUKS no re-cifra todo el disco?**  
+  Porque la clave maestra (*Master Key*) que cifra los sectores es única y aleatoria; los *keyslots* solo almacenan copias de esa clave maestra cifradas con cada passphrase o keyfile. Añadir, cambiar o revocar un slot solo modifica esa entrada de la cabecera.
+- **¿Qué ocurre si se pierde o corrompe la cabecera LUKS sin copia de seguridad?**  
+  La clave maestra se pierde de forma irreversible y todos los datos cifrados del volumen quedan irrecuperables, aunque se conozca la passphrase original.
+- **¿Por qué combinar `LUKS2` con `LVM` en lugar de cifrar cada partición por separado?**  
+  Con un único contenedor LUKS sobre el que se crea LVM (`PV → VG → LV`), basta desbloquear una sola vez el volumen para disponer de múltiples volúmenes lógicos redimensionables, *snapshots* y gestión flexible del espacio.
+- **¿Qué riesgo tiene almacenar el *keyfile* en `/etc/cryptsetup-keys.d/` en un sistema sin cifrar `/`?**  
+  Si la partición raíz (`/`) no está cifrada, alguien con acceso físico al disco podría leer el *keyfile*. Por ello, en producción el *keyfile* debe protegerse cifrando también `/` (con TPM2/NBDE o passphrase al arranque) o guardarse en un dispositivo externo.
 
 ---
 

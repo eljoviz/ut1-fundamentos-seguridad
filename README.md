@@ -1,10 +1,16 @@
 # UT1 · Fundamentos de la Seguridad Informática (SAD — 2.º ASIR)
 
-Repositorio de documentación, prácticas de laboratorio, scripts reproducibles y evidencias correspondientes a la **Unidad de Trabajo 1 (UT1)** del módulo **Seguridad y Alta Disponibilidad (SAD)** (**2.º ASIR · RA1**).
+![ASIR](https://img.shields.io/badge/Ciclo-2.%C2%BA%20ASIR-1d4ed8?style=flat-square)
+![Módulo](https://img.shields.io/badge/M%C3%B3dulo-SAD%20%C2%B7%20RA1-0f172a?style=flat-square)
+![Cifrado](https://img.shields.io/badge/Cifrado-LUKS2%20%2B%20LVM-166534?style=flat-square)
+![Estado](https://img.shields.io/badge/Estado-Completado%20y%20Verificado-22c55e?style=flat-square)
+
+Repositorio de documentación, prácticas de laboratorio, scripts reproducibles, plantillas de configuración y evidencias verificadas correspondientes a la **Unidad de Trabajo 1 (UT1)** del módulo **Seguridad y Alta Disponibilidad (SAD)** (**2.º ASIR · RA1**).
 
 - **Autor:** José Vizuete (`jose215` / `2asird`)
-- **Fecha de referencia:** Octubre 2026
-- **Módulo:** Seguridad y Alta Disponibilidad (SAD) — RA1
+- **Repositorio:** [github.com/eljoviz/ut1-fundamentos-seguridad](https://github.com/eljoviz/ut1-fundamentos-seguridad)
+- **Memoria de entrega en PDF:** [Entrega_UT1_SAD_Jose_Vizuete.pdf](Entrega_UT1_SAD_Jose_Vizuete.pdf)
+- **Módulo:** Seguridad y Alta Disponibilidad (SAD) — RA1 (`CE a` – `CE i`)
 
 ---
 
@@ -56,7 +62,20 @@ sad-ut1-fundamentos-seguridad/
 | **P6** | Proteger el gestor de arranque GRUB | `h` | [P6-proteger-grub.md](docs/practicas-laboratorio/P6-proteger-grub.md) | [p6-grub-40_custom.example](config/p6-grub-40_custom.example) |
 | **P7** | SAI: tipos, dimensionado y monitorización | `a, b` | [P7-sai-dimensionado.md](docs/practicas-laboratorio/P7-sai-dimensionado.md) | — |
 | **P8** | Copias de seguridad incrementales con `tar` | `a, b` | [P8-copias-incrementales-tar.md](docs/practicas-laboratorio/P8-copias-incrementales-tar.md) | [P8-backup-incremental-tar.sh](scripts/P8-backup-incremental-tar.sh) |
-| **P9** | **Cifrado de volúmenes con LUKS2 + LVM** | `g` | [P9-cifrado-luks.md](docs/practicas-laboratorio/P9-cifrado-luks.md) | [P9-luks-lvm-setup.sh](scripts/P9-luks-lvm-setup.sh) |
+| **P9** | **Cifrado de volúmenes con LUKS2 + LVM** | `g` | [P9-cifrado-luks.md](docs/practicas-laboratorio/P9-cifrado-luks.md) | [P9-luks-lvm-setup.sh](scripts/P9-luks-lvm-setup.sh) · [P9-luks-verify.sh](scripts/P9-luks-verify.sh) |
+
+---
+
+## Evidencias y capturas verificadas
+
+Todas las capturas de pantalla de la entrega han sido transcritas y analizadas en [`evidencias/`](evidencias/README.md):
+
+- **P1 (Windows):** [P1-windows-capturas.md](evidencias/P1-windows-capturas.md) (`net accounts`, `secedit`, `auditpol`, rechazo `New-LocalUser`, eventos `4625`/`4624`)
+- **P2 (Linux PAM):** [P2-pam-capturas.md](evidencias/P2-pam-capturas.md) (`journalctl` en `debian215`)
+- **P5 (Anti-rootkit):** [P5-rkhunter-capturas.md](evidencias/P5-rkhunter-capturas.md) (`rkhunter 1.4.6` + análisis de avisos)
+- **P6 (GRUB):** [P6-grub-capturas.md](evidencias/P6-grub-capturas.md) (prompt PBKDF2 en Debian 13)
+- **P8 (Backups `tar`):** [P8-tar-capturas.md](evidencias/P8-tar-capturas.md) (`diff -r`, `sha256sum -c`, `tree lab`)
+- **P9 (LUKS2 + LVM):** [P9-luks-capturas.md](evidencias/P9-luks-capturas.md) (`lsblk -f` completo en `debian13`)
 
 ---
 
