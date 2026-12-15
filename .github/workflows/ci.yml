@@ -1,0 +1,25 @@
+name: CI · Validación del Repositorio
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout del repositorio
+        uses: actions/checkout@v4
+
+      - name: Validar sintaxis de scripts Bash y enlaces internos
+        run: |
+          chmod +x scripts/verify-repo.sh
+          ./scripts/verify-repo.sh
+
+      - name: Ejecutar ShellCheck sobre scripts
+        uses: ludeeus/action-shellcheck@master
+        with:
+          scandir: './scripts'
+          severity: warning

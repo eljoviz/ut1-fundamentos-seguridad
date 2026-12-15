@@ -3,7 +3,8 @@
 ![ASIR](https://img.shields.io/badge/Ciclo-2.%C2%BA%20ASIR-1d4ed8?style=flat-square)
 ![Módulo](https://img.shields.io/badge/M%C3%B3dulo-SAD%20%C2%B7%20RA1-0f172a?style=flat-square)
 ![Cifrado](https://img.shields.io/badge/Cifrado-LUKS2%20%2B%20LVM-166534?style=flat-square)
-![Estado](https://img.shields.io/badge/Estado-Completado%20y%20Verificado-22c55e?style=flat-square)
+[![CI](https://github.com/eljoviz/ut1-fundamentos-seguridad/actions/workflows/ci.yml/badge.svg)](https://github.com/eljoviz/ut1-fundamentos-seguridad/actions/workflows/ci.yml)
+![Licencia](https://img.shields.io/badge/Licencia-MIT-64748b?style=flat-square)
 
 Repositorio de documentación, prácticas de laboratorio, scripts reproducibles, plantillas de configuración y evidencias verificadas correspondientes a la **Unidad de Trabajo 1 (UT1)** del módulo **Seguridad y Alta Disponibilidad (SAD)** (**2.º ASIR · RA1**).
 
@@ -62,7 +63,20 @@ sad-ut1-fundamentos-seguridad/
 | **P6** | Proteger el gestor de arranque GRUB | `h` | [P6-proteger-grub.md](docs/practicas-laboratorio/P6-proteger-grub.md) | [p6-grub-40_custom.example](config/p6-grub-40_custom.example) |
 | **P7** | SAI: tipos, dimensionado y monitorización | `a, b` | [P7-sai-dimensionado.md](docs/practicas-laboratorio/P7-sai-dimensionado.md) | — |
 | **P8** | Copias de seguridad incrementales con `tar` | `a, b` | [P8-copias-incrementales-tar.md](docs/practicas-laboratorio/P8-copias-incrementales-tar.md) | [P8-backup-incremental-tar.sh](scripts/P8-backup-incremental-tar.sh) |
-| **P9** | **Cifrado de volúmenes con LUKS2 + LVM** | `g` | [P9-cifrado-luks.md](docs/practicas-laboratorio/P9-cifrado-luks.md) | [P9-luks-lvm-setup.sh](scripts/P9-luks-lvm-setup.sh) · [P9-luks-verify.sh](scripts/P9-luks-verify.sh) |
+| **P9** | **Cifrado de volúmenes con LUKS2 + LVM** | `g` | [P9-cifrado-luks.md](docs/practicas-laboratorio/P9-cifrado-luks.md) · [Anexo Troubleshooting](docs/practicas-laboratorio/P9-troubleshooting-luks.md) | [P9-luks-lvm-setup.sh](scripts/P9-luks-lvm-setup.sh) · [P9-luks-verify.sh](scripts/P9-luks-verify.sh) |
+
+---
+
+## Validación automática (CI)
+
+El repositorio incluye un flujo de **GitHub Actions** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) y el script local [`scripts/verify-repo.sh`](scripts/verify-repo.sh) que verifican:
+- Existencia de todos los entregables obligatorios (`RA1`).
+- Sintaxis de todos los scripts Bash (`bash -n`) y análisis estático con `ShellCheck`.
+- Integridad de todos los enlaces internos en Markdown.
+
+```bash
+./scripts/verify-repo.sh
+```
 
 ---
 
