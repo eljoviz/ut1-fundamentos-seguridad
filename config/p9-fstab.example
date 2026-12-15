@@ -1,0 +1,2 @@
+# /etc/fstab — Plantilla P9 (CE g)
+/dev/mapper/vg_seguro-lv_proyectos /srv/proyectos ext4 defaults,nofail 0 2

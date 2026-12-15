@@ -1,0 +1,6 @@
+#!/bin/sh
+# /etc/grub.d/40_custom — Plantilla P6 (CE h)
+# Sustituir <hash_generado> por la salida de: grub-mkpasswd-pbkdf2
+exec tail -n +3 $0
+set superusers="admin"
+password_pbkdf2 admin grub.pbkdf2.sha512.<hash_generado>

@@ -1,0 +1,3 @@
+# /etc/crypttab — Plantilla P9 (CE g)
+# Sustituir <uuid_de_sdb1> por la salida de: blkid -s UUID -o value /dev/sdb1
+datos_cifrados UUID=<uuid_de_sdb1> /etc/cryptsetup-keys.d/datos_cifrados.key luks,nofail
