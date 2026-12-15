@@ -1,0 +1,22 @@
+# Archivos temporales y del sistema
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Claves privadas, keyfiles reales y dumps sensibles (nunca subir a Git)
+*.key
+*.pem
+*.asc
+*.img
+crackme.txt
+secpol.txt
+/etc/
+/root/
+
+# Archivos de laboratorio generados localmente
+*.tar.gz
+*.snar
+SHA256SUMS
